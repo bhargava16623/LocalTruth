@@ -25,45 +25,11 @@ of brittle CSS selectors.
 
 ## Architecture
 
-```
-                       Bright Data
-                       Scraper Studio
-                       +----------------+
-        news articles  | toi-bangalore  | deployed
-                       | deccan-herald  | deployed
-                       | the-hindu-blr  | deployed
-                       | citizen-matters| prepared
-                       | blr-mirror     | prepared
-        AQI readings   | oaq-blr        | prepared
-                       +-------+--------+
-                               |
-                               v
-                         ingest layer
-                         normalize -> SQLite
-                               |
-                               v
-                         classifier
-                         severity tiers, headline boost,
-                         negation gate, confidence gate
-                               |
-                               v
-                         locality tagger
-                         fuzzy match, word boundary,
-                         Bangalore-context filter
-                               |
-                               v
-                         scoring
-                         time decay (18-mo half-life),
-                         Bayesian shrinkage, pillar weights
-                               |
-                               v
-                         Next.js UI
-                         every score links to source
-```
+![Architecture diagram](docs/architecture.svg)
 
-Three collectors are deployed against Bright Data Scraper Studio today.
-Three additional collectors are prepared: their field spec,
-interaction code, and parser code are checked in under
+Three collectors are deployed against Bright Data Scraper Studio today
+(green). Three more are prepared but not yet deployed (amber): their
+field spec, interaction code, and parser code are checked in under
 [`scrapers/`](scrapers/), and seed data models the expected output.
 The health page shows the deployment state of each collector
 explicitly.
