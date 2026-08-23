@@ -46,19 +46,20 @@ export default async function HealthPage() {
       <section className="card">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-xl sm:text-2xl font-semibold">Scraper Health</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold">Scraper health</h1>
             <p className="text-slate-400 text-sm mt-1 max-w-2xl">
-              Every locality score is fed by these Bright Data Scraper Studio
-              collectors. When extraction drifts, the pipeline can heal itself
-              on the same Collector ID — no downstream code changes.
+              Every locality score is fed by these Bright Data Scraper
+              Studio collectors. When extraction drifts, the pipeline
+              regenerates the collector against the same Collector ID
+              without changes to downstream code.
             </p>
             <p className="text-slate-500 text-xs mt-2 max-w-2xl">
               Collectors marked{" "}
-              <span className="text-accent-warn">prepared</span> have their
-              field spec, parser code, and interaction code written under{" "}
-              <code className="text-slate-300">scrapers/</code> but no live
-              Bright Data collector deployed yet. Their rows below come from
-              the seed dataset that models what the collector would return.
+              <span className="text-accent-warn">prepared</span> have
+              their field spec, interaction code, and parser code checked
+              in under <code className="text-slate-300">scrapers/</code>{" "}
+              but are not deployed to Bright Data. Rows shown for those
+              are from the seed dataset that models the expected output.
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -139,11 +140,12 @@ export default async function HealthPage() {
                   )}
                   {!c.deployed && (
                     <div className="mt-3 text-xs text-slate-400">
-                      Parser + interaction code checked in at{" "}
+                      Field spec, interaction, and parser code checked in
+                      at{" "}
                       <code className="text-slate-300">
-                        scrapers/{c.label}.md
+                        scrapers/{c.label}/
                       </code>
-                      . Ready to copy-paste into Bright Data Studio.
+                      .
                     </div>
                   )}
                 </div>
@@ -160,9 +162,7 @@ export default async function HealthPage() {
         <h2 className="font-semibold mb-4">Heal history</h2>
         {events.length === 0 ? (
           <div className="text-sm text-slate-500 italic">
-            No heal events yet. Run{" "}
-            <code className="text-slate-300">npm run demo:break</code> then
-            trigger a heal above to stage the demo.
+            No heal events yet.
           </div>
         ) : (
           <div className="space-y-3">

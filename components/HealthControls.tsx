@@ -20,7 +20,7 @@ export default function HealthControls({ collector, status }: Props) {
   const [pending, startTransition] = useTransition();
   const [last, setLast] = useState<LastAction | null>(null);
   const [description, setDescription] = useState(
-    `Extraction returning empty — article title/body selectors on ${collector.source} appear broken.`,
+    `Extraction returning empty. Article title/body selectors on ${collector.source} appear broken.`,
   );
   const disabled = !collector.deployed;
 
@@ -54,9 +54,9 @@ export default function HealthControls({ collector, status }: Props) {
     <div className="w-full md:w-72 space-y-2">
       {disabled && (
         <div className="text-[11px] px-2 py-1.5 rounded border border-accent-warn/30 bg-accent-warn/10 text-accent-warn">
-          Controls disabled — no Bright Data collector deployed against this
-          ID yet. Create it in Studio using{" "}
-          <code>scrapers/{collector.label}.md</code>.
+          Controls disabled: no Bright Data collector is deployed against
+          this ID. Deploy from{" "}
+          <code>scrapers/{collector.label}/</code>.
         </div>
       )}
       <button

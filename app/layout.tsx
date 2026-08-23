@@ -3,9 +3,9 @@ import Link from "next/link";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LocalTruth — Bangalore Neighborhood Safety Index",
+  title: "LocalTruth — Bangalore neighborhood safety index",
   description:
-    "Self-healing, citation-backed neighborhood scores for flood risk and women's safety. Powered by Bright Data Scraper Studio.",
+    "Citation-backed neighborhood scores for flood risk, women's safety, air quality, and water supply across Bangalore.",
 };
 
 export default function RootLayout({
@@ -55,10 +55,11 @@ export default function RootLayout({
         <main className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10">{children}</main>
         <footer className="mx-auto max-w-6xl px-4 sm:px-6 py-10 text-xs text-slate-500 border-t border-white/5 mt-16">
           Every score links back to source articles. Methodology:
-          time-decayed, volume-normalized news-mention rates with a
-          minimum-mentions floor. Data collected by custom Bright Data
-          Scraper Studio collectors that repair themselves when target
-          sites change.
+          time-decayed, volume-normalized news-mention rates with
+          Bayesian shrinkage and a minimum-mentions floor. Data collected
+          by custom Bright Data Scraper Studio collectors that
+          regenerate their extraction logic when target sites change
+          layout.
         </footer>
       </body>
     </html>

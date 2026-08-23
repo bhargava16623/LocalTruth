@@ -1,0 +1,6 @@
+For every Bangalore Mirror article on the Bangalore section
+(bangalore/civic, bangalore/crime, bangalore/others): the article
+headline, canonical URL, publication date (ISO), the byline, the full
+article body text, and every Bangalore locality name mentioned in the
+body. Paginate through the section listing at least 2 deep.
+Return one row per article.

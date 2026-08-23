@@ -1,10 +1,7 @@
 /**
- * Long-running cron: triggers all collectors every 6 hours,
- * ingests the results, records health, and (if drift is detected)
- * auto-invokes `bdata scraper heal` with a description built from
- * the collector's stored fieldSpec.
- *
- * Run: npm run cron
+ * Cron loop: triggers every configured collector on the schedule,
+ * ingests results, updates health, and auto-invokes
+ * `bdata scraper heal` on any collector whose drift verdict is `drift`.
  */
 import cron from "node-cron";
 import { getCollectors, isConfigured, isDemoMode } from "@/lib/config";
@@ -40,7 +37,6 @@ async function runOnce() {
       console.log("    ingested:", summary);
     }
 
-    // Auto-heal loop
     const db = getDb();
     const row = db
       .prepare(`SELECT * FROM scraper_health WHERE collector_id = ?`)
@@ -67,5 +63,4 @@ const schedule = process.env.CRON_SCHEDULE ?? "0 */6 * * *";
 console.log(`Cron scheduled: "${schedule}" (demo-mode=${isDemoMode()})`);
 cron.schedule(schedule, runOnce);
 
-// Kick once immediately on startup.
 runOnce().catch((e) => console.error(e));

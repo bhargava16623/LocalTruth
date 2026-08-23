@@ -13,6 +13,7 @@ data/local.db-journal
 data/local.db-shm
 data/local.db-wal
 data/*.sqlite
+data/live/
 
 coverage
 .vitest-reports

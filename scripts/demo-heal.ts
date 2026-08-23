@@ -1,10 +1,8 @@
 /**
- * Invokes `bdata scraper heal` on a chosen collector with a canned
- * description drawn from the collector's fieldSpec. Useful for
- * scripted, no-clicks demos.
+ * Runs `bdata scraper heal` on a collector using a description built
+ * from its `fieldSpec`, and records the outcome in `heal_events`.
  *
- * Usage:
- *   npx tsx scripts/demo-heal.ts <collector_id> ["description override"]
+ * Usage: tsx scripts/demo-heal.ts <collector_id> ["description override"]
  */
 import { getCollectors, isConfigured } from "@/lib/config";
 import { recordHealEvent, runHeal } from "@/lib/scraping/heal";

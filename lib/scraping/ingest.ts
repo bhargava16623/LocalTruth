@@ -13,9 +13,9 @@ export type NormalizedArticle = {
 };
 
 /**
- * Normalizes whatever a Bright Data collector returns into a stable shape.
- * We accept common field names (title/headline, body/content/text, url/link,
- * date/published_at/published/pubDate) so heals that rename fields still land.
+ * Normalizes a raw collector row into `NormalizedArticle`. Accepts the
+ * common field name aliases produced by different Bright Data heals so
+ * a renamed field does not break ingest.
  */
 export function normalizeRow(row: Record<string, unknown>, source: string): NormalizedArticle | null {
   const pick = (...keys: string[]): string | null => {

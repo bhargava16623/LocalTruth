@@ -71,12 +71,12 @@ export default async function LocalityPage({
               {s.locality_name}
             </h1>
             <p className="text-slate-400 mt-3 max-w-2xl text-sm">
-              Composite is a weighted average of flood-risk, women&apos;s-safety,
-              air-quality and water-supply sub-scores, each computed as a
-              time-decayed share of Bangalore-wide news mentions. Higher =
-              safer. Live AQI is from OAQ sensor data; metro proximity and
-              amenity access (schools, hospitals, markets) come from
-              OpenStreetMap.
+              Composite is a weighted average of flood-risk,
+              women&apos;s-safety, air-quality, and water-supply
+              sub-scores, each computed as a Bayesian-shrunk share of
+              Bangalore-wide news mentions weighted by time decay.
+              Higher is safer. Live AQI is from OAQ sensor data. Metro
+              proximity and amenity access are from OpenStreetMap.
             </p>
           </div>
           <div className="text-right flex-shrink-0">
@@ -186,8 +186,7 @@ export default async function LocalityPage({
           </div>
 
           <div className="mt-4 text-[10px] uppercase tracking-widest text-slate-500">
-            Counts reflect availability, not reputation — reputation source
-            (Practo / MoE UDISE+ / Google Places) on the roadmap.
+            Counts reflect availability only, not reputation.
           </div>
         </section>
       )}
@@ -223,47 +222,61 @@ export default async function LocalityPage({
         <h3 className="font-semibold mb-3">Methodology</h3>
         <ul className="text-sm text-slate-400 space-y-2 list-disc pl-5">
           <li>
-            <b>Classification</b> is not a plain keyword counter: each match
-            is graded on a 3-tier severity scale (tier-1 life-threatening,
-            tier-2 serious harm, tier-3 routine), boosted{" "}
-            <code className="text-slate-200">2×</code> when it appears in
-            the article headline, and zero-weighted if preceded by a
-            negation token ("no", "denied", "without"). Articles are only
-            tagged when the top category clears a{" "}
+            <b>Classification.</b> Each keyword is graded on a 3-tier
+            severity scale (tier-1 counts 3×, tier-2 2×, tier-3 1×) and
+            boosted 2× when it appears in the article headline. Matches
+            preceded within 30 characters by a negation token
+            (<code className="text-slate-200">no</code>,{" "}
+            <code className="text-slate-200">not</code>,{" "}
+            <code className="text-slate-200">denied</code>,{" "}
+            <code className="text-slate-200">without</code>,{" "}
+            <code className="text-slate-200">ruled out</code>) are
+            zero-weighted. An article is tagged only when the top
+            category clears{" "}
             <code className="text-slate-200">score ≥ 2</code> and{" "}
-            <code className="text-slate-200">confidence ≥ 0.15</code>{" "}
-            floor.
-          </li>
-          <li>
-            Every mention is weighted by <code className="text-slate-200">exp(-ln2 · age_days / 548)</code>{" "}
-            — an 18-month half-life so old incidents fade.
-          </li>
-          <li>
-            <b>Bayesian shrinkage</b> on share-of-city:{" "}
+            <code className="text-slate-200">confidence ≥ 0.15</code>,
+            where confidence is{" "}
             <code className="text-slate-200">
-              posterior = (n_locality + 2) / (n_city + 40)
+              1 − runner_up / top
             </code>
-            . Corrects for the density-vs-risk trap where a locality with
-            5 of 8 city articles ends up looking like 62% of the flood
-            problem when the corpus is small. Prior is Beta(2, 38) with
-            expected share = 1/20 (one out of 20 tracked localities).
-            Both raw and shrunk shares are shown above each pillar for
-            transparency.
+            .
           </li>
           <li>
-            <b>Source-diversity badge</b> on each pillar shows how many of
-            the 5 tracked news sources (TOI, Deccan Herald, The Hindu,
-            Citizen Matters, Bangalore Mirror) contributed articles.
-            3+ = well-corroborated; 1 = single-source signal (interpret
-            with caution).
+            <b>Locality resolution.</b> Exact match on the canonical
+            name scores 1.0, exact match on an alias 0.9, fuzzy match at
+            edit distance 1 scores 0.7, edit distance 2 scores 0.5. The
+            article-level context factor subtracts 0.3 when no Bangalore
+            signal is present, or 0.5 when an anti-context token
+            (another metro name) is present with no Bangalore signal.
+            Matches below 0.6 are dropped.
           </li>
           <li>
-            Below {2} mentions per pillar we show &ldquo;insufficient
-            data&rdquo; rather than a misleading score.
+            <b>Time decay.</b> Each mention is weighted by{" "}
+            <code className="text-slate-200">
+              exp(−ln2 · age_days / 548)
+            </code>
+            , an 18-month half-life.
           </li>
           <li>
-            Composite weights: safety 1.2, water 1.1, flood 1.0, air 0.8 —
-            reflects the immediacy each pillar has on daily life.
+            <b>Bayesian shrinkage.</b>{" "}
+            <code className="text-slate-200">
+              posterior_share = (n_locality + 2) / (n_city + 40)
+            </code>
+            , a Beta(2, 38) prior with expected share{" "}
+            <code className="text-slate-200">1 / 20</code>. Both raw and
+            shrunk shares are shown above each pillar.
+          </li>
+          <li>
+            <b>Source diversity.</b> The badge on each pillar counts how
+            many of the five tracked news sources contributed articles.
+          </li>
+          <li>
+            Pillars with fewer than 2 mentions are shown as
+            &ldquo;insufficient data&rdquo; rather than scored.
+          </li>
+          <li>
+            <b>Composite.</b> Weighted average of pillars with sufficient
+            data. Weights: safety 1.2, water 1.1, flood 1.0, air 0.8.
           </li>
           <li>
             Metro proximity and amenity counts are computed offline from{" "}
@@ -273,36 +286,17 @@ export default async function LocalityPage({
               rel="noreferrer"
               className="text-accent hover:underline"
             >
-              Overpass (OpenStreetMap)
-            </a>{" "}
-            — 82 Namma Metro stations plus 1,988 schools, 1,168 hospitals
-            and 736 markets/malls tagged in the Bangalore bounding box.
-            Nearest picked by Haversine.
+              OpenStreetMap Overpass
+            </a>
+            : 82 Namma Metro stations plus schools, hospitals, and
+            markets tagged in the Bangalore bounding box. Nearest chosen
+            by Haversine distance.
           </li>
           <li>
-            Amenity access is an <em>availability</em> signal, not a{" "}
-            <em>reputation</em> signal. Reputation weighting (Practo scores
-            for hospitals, MoE UDISE+ for schools, Google Places ratings
-            for markets) is on the roadmap.
-          </li>
-          <li>
-            Air quality is currently derived from news keyword mentions
-            (&ldquo;AQI&rdquo;, &ldquo;PM2.5&rdquo;, &ldquo;smog&rdquo;). A
-            real-time integration with{" "}
-            <a
-              href="https://oaq.notf.in/"
-              target="_blank"
-              rel="noreferrer"
-              className="text-accent hover:underline"
-            >
-              India&apos;s Open Air Quality platform
-            </a>{" "}
-            is on the roadmap.
-          </li>
-          <li>
-            Sources are custom Bright Data Scraper Studio collectors that{" "}
+            Sources are custom Bright Data Scraper Studio collectors
+            that{" "}
             <Link href="/health" className="text-accent hover:underline">
-              repair themselves
+              regenerate their extraction logic
             </Link>{" "}
             when target sites change layout.
           </li>

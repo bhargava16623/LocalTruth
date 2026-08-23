@@ -1,12 +1,8 @@
 /**
- * Wraps Bright Data's Data Collector trigger endpoint.
+ * Bright Data Data Collector trigger + poll client.
  *
- *   POST https://api.brightdata.com/dca/trigger?collector=<c_id>
- *   Authorization: Bearer <BRIGHTDATA_API_TOKEN>
- *   Content-Type: application/json
- *   Body: [{ "url": "..." }] for URL-based, or [{ "keyword": "..." }] for Search
- *
- * Bright Data returns { response_id, ... } which we then poll for JSON output.
+ *   POST /dca/trigger?collector=<id>   body: [{ url }] or [{ keyword }]
+ *   GET  /dca/dataset?response_id=<id>&format=json
  */
 
 export type TriggerInput =
@@ -101,9 +97,7 @@ export async function fetchDataset(
   }
 }
 
-/**
- * Convenience: trigger + poll until ready, up to `timeoutMs`.
- */
+/** Trigger a collector and poll the dataset until ready or `timeoutMs`. */
 export async function triggerAndAwait(
   collectorId: string,
   input: TriggerInput,

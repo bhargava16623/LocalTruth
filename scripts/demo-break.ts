@@ -1,16 +1,11 @@
 /**
- * Serves a locally-mutated snapshot of a "Bangalore local news" page
- * on http://localhost:3939 so the break-heal-recover demo doesn't
- * depend on a real site restructure.
+ * Local HTTP server that returns two variants of a Bangalore news page
+ * for testing the break-heal-recover flow:
+ *   GET /before  healthy markup
+ *   GET /after   markup with classes renamed and structure moved
  *
- * Two endpoints:
- *   /before   — the "healthy" markup (classes match the scraper's selectors)
- *   /after    — the "redesigned" markup (classes renamed, structure moved)
- *
- * Point a Bright Data collector at /before, prove it works, then point
- * it at /after to force extraction to zero and trigger the heal loop.
- *
- * Run: npm run demo:break
+ * Point a collector at /before, confirm it extracts, then repoint at
+ * /after to force extraction to zero and trigger a heal.
  */
 import http from "node:http";
 
@@ -56,7 +51,6 @@ function renderBefore(): string {
 }
 
 function renderAfter(): string {
-  // Everything the scraper expected has been renamed. This is the "break".
   return `<!doctype html>
 <html><head><title>Bangalore News · redesigned</title></head>
 <body>
@@ -88,12 +82,11 @@ const server = http.createServer((req, res) => {
   }
   res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
   res.end(`<!doctype html><html><body>
-    <h1>LocalTruth demo-break server</h1>
+    <h1>demo-break server</h1>
     <ul>
-      <li><a href="/before">/before</a> — healthy markup (scraper works)</li>
-      <li><a href="/after">/after</a> — redesigned markup (scraper breaks)</li>
+      <li><a href="/before">/before</a> — healthy markup</li>
+      <li><a href="/after">/after</a> — redesigned markup</li>
     </ul>
-    <p>Point a Bright Data collector at these URLs to stage a live break-heal-recover demo.</p>
   </body></html>`);
 });
 

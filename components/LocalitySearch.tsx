@@ -29,7 +29,7 @@ export default function LocalitySearch({
     <div className="relative">
       <input
         type="text"
-        placeholder="Search a locality — try Bellandur, Silk Board, Koramangala…"
+        placeholder="Search a locality (Bellandur, Silk Board, Koramangala...)"
         value={q}
         onChange={(e) => setQ(e.target.value)}
         onKeyDown={(e) => {
@@ -43,7 +43,7 @@ export default function LocalitySearch({
         <div className="mt-2 rounded-xl border border-white/10 bg-ink-soft overflow-hidden">
           {results.length === 0 && (
             <div className="px-4 py-3 text-sm text-slate-500">
-              No matching localities. MVP covers 20 Bangalore neighborhoods.
+              No matching localities. 20 Bangalore neighborhoods are tracked.
             </div>
           )}
           {results.map((l) => (

@@ -3,10 +3,8 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 /**
- * Client-side polling refresher for the /health page during the scripted
- * break-heal-recover demo. Activate with `?live=1` in the URL.
- * Uses `router.refresh()` so the server component re-fetches without
- * losing scroll/state and without triggering a full page reload.
+ * Polls `router.refresh()` on an interval when `?live=1` is present in
+ * the URL. Used to auto-refresh the health page during a walkthrough.
  */
 export default function LiveRefresh({ intervalMs = 1500 }: { intervalMs?: number }) {
   const router = useRouter();

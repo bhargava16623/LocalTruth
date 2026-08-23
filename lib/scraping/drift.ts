@@ -9,9 +9,9 @@ export type DriftVerdict = {
 };
 
 /**
- * Drift = last run returned <30% of the 30-day baseline row count.
- * We keep the baseline sticky (moving max) so a healed scraper doesn't
- * quietly "accept" a bad baseline.
+ * Drift = last run returned less than 30% of the 30-day baseline row
+ * count. The baseline is a moving max over successful runs so a healed
+ * scraper does not silently accept a lower baseline.
  */
 export function evaluateDrift(row: ScraperHealthRow): DriftVerdict {
   const baseline = row.baseline_row_count;
@@ -63,10 +63,7 @@ export function evaluateDrift(row: ScraperHealthRow): DriftVerdict {
   };
 }
 
-/**
- * Updates the scraper_health row after a run.
- * Baseline is a moving max over the last 30 days of successful runs.
- */
+/** Updates `scraper_health` with the result of a collector run. */
 export function recordRun(
   collectorId: string,
   source: string,

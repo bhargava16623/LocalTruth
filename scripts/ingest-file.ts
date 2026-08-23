@@ -1,11 +1,7 @@
 /**
- * Ingest a JSON file (array of raw scraper rows) into the LocalTruth DB.
+ * Ingest a JSON file of raw scraper rows into the local database.
  *
- * Usage:
- *   npx tsx scripts/ingest-file.ts <collector_id> <source_label> <path_to_json>
- *
- * Example (after `bdata scraper run c_xxx > toi.json`):
- *   npx tsx scripts/ingest-file.ts c_mt414101nz4t96187 "Times of India — Bengaluru" .\toi.json
+ * Usage: tsx scripts/ingest-file.ts <collector_id> <source_label> <path_to_json>
  */
 import fs from "node:fs";
 import { ingestRows } from "@/lib/scraping/ingest";
@@ -38,7 +34,6 @@ function main() {
     );
   }
 
-  // Route to the correct ingester based on collector kind.
   const collector = getCollectors().find((c) => c.id === collectorId);
   if (collector?.kind === "aqi") {
     const summary = ingestAqiRows(collectorId, source, rows);

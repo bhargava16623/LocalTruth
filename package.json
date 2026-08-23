@@ -2,7 +2,7 @@
   "name": "localtruth",
   "version": "0.1.0",
   "private": true,
-  "description": "LocalTruth — a self-healing, citation-backed neighborhood safety index for Bangalore, powered by Bright Data Scraper Studio.",
+  "description": "Citation-backed neighborhood safety index for Bangalore, powered by Bright Data Scraper Studio.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

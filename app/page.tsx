@@ -34,11 +34,9 @@ function aqiColor(band: string): string {
 export default async function Home() {
   const scores = computeAllScores();
   scores.sort((a, b) => {
-    // Push "insufficient data" localities to the end.
     if (a.composite === null && b.composite === null) return 0;
     if (a.composite === null) return 1;
     if (b.composite === null) return -1;
-    // Lower composite = higher concern → show first.
     return a.composite - b.composite;
   });
 
@@ -49,20 +47,20 @@ export default async function Home() {
         <div className="relative">
           <div className="chip mb-4">
             <span className="h-1.5 w-1.5 rounded-full bg-accent-good animate-pulse" />
-            live · self-healing
+            live
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight max-w-3xl">
-            Before you sign the lease, know what the neighborhood actually looks like.
+            Neighborhood safety, backed by the local news record.
           </h1>
           <p className="text-slate-400 mt-4 max-w-2xl">
-            LocalTruth aggregates flood, women&apos;s-safety, air-quality and
-            water-supply signals across Bangalore&apos;s local news, layered
+            Aggregated flood, women&apos;s-safety, air-quality and
+            water-supply signals from Bangalore local news, combined
             with live OAQ sensor readings, Namma Metro proximity, and
-            OpenStreetMap-derived amenity access (schools, hospitals,
-            markets). Every score links back to source articles. When a
-            source site changes layout, the underlying{" "}
+            OpenStreetMap-derived amenity access. Every score links back
+            to the source articles that fed it. When a source site
+            changes layout, the underlying{" "}
             <Link href="/health" className="text-accent hover:underline">
-              scrapers repair themselves
+              scrapers regenerate their extraction logic
             </Link>
             .
           </p>

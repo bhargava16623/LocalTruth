@@ -1,0 +1,6 @@
+For every active OAQ air quality monitor located in Bangalore/Bengaluru:
+the monitor's unique ID, human-readable name (e.g. "Silk Board Junction"),
+latitude, longitude, current AQI value, current PM2.5 reading in µg/m³,
+current PM10 reading in µg/m³, and the ISO timestamp of the reading.
+Only include monitors that reported a value within the last 24 hours.
+Return one row per monitor.

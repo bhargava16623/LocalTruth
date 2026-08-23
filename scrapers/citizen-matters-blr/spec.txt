@@ -1,0 +1,7 @@
+For every Citizen Matters Bengaluru article listed under the Bengaluru
+tag: the article title, canonical URL, publication date (ISO), byline,
+the full article body text (not the excerpt), a comma-separated list of
+Bangalore locality names mentioned in the body, and the primary civic
+topic ("water", "flood", "governance", "infrastructure", "environment").
+Paginate through at least the first 5 pages of the tag archive.
+Return one row per article.

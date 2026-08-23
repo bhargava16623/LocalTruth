@@ -20,12 +20,10 @@ export async function POST(
   }
 
   if (isDemoMode() || !isConfigured(config.id)) {
-    // In demo mode we just re-record the last known baseline as the "run"
-    // so the dashboard timestamp advances without hitting Bright Data.
     recordRun(config.id, config.source, /* rows */ 42);
     return NextResponse.json({
       ok: true,
-      message: `Demo run recorded for ${config.source} (no live BD call).`,
+      message: `Demo run recorded for ${config.source}.`,
     });
   }
 

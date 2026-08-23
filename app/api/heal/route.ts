@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     ok: result.ok,
     message: result.ok
-      ? "bdata scraper heal succeeded — awaiting approval."
+      ? "bdata scraper heal succeeded; awaiting approval."
       : `heal failed: ${result.stderr.slice(0, 400)}`,
     stdout: result.stdout,
     stderr: result.stderr,
@@ -63,18 +63,15 @@ export async function POST(req: NextRequest) {
 }
 
 function buildFakeDiff(source: string): string {
-  return `# Proposed fix for ${source}
-# Bright Data Scraper Studio rewrote the extraction against the plain-language
-# field spec. Selectors changed; field spec did not.
+  return `# Proposed selector migration for ${source}
+# Extraction regenerated against the same field spec.
 
-- title:     .headline-story h1                    # OLD (broken)
-+ title:     [data-story-title], article h1        # NEW (healed)
+- title:     .headline-story h1
++ title:     [data-story-title], article h1
 
-- body:      .story-content > p                    # OLD
-+ body:      article [data-component="body"] p     # NEW
+- body:      .story-content > p
++ body:      article [data-component="body"] p
 
-- date:      .publish-date time[datetime]          # OLD
-+ date:      time[itemprop="datePublished"]        # NEW
-
-Same Collector ID. Same output schema. Downstream code untouched.`;
+- date:      .publish-date time[datetime]
++ date:      time[itemprop="datePublished"]`;
 }

@@ -97,8 +97,7 @@ export type AmenitySummary = {
   };
   markets: { count_within: number; nearest: NearestAmenity | null };
   malls: { count_within: number; nearest: NearestAmenity | null };
-  /** 0-100 overall "amenity access" score, normalized against Bangalore
-   *  median. Higher = better access. */
+  /** 0-100 overall amenity-access score, normalized against city medians. */
   score: number;
 };
 

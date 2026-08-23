@@ -9,7 +9,6 @@ export async function GET() {
   const health = getAllHealth();
   const merged = collectors.map((c) => ({
     ...c,
-    // `configured` kept as alias for `deployed` for backward compat.
     configured: c.deployed,
     health: c.deployed
       ? (health.find((h) => h.collector_id === c.id) ?? null)

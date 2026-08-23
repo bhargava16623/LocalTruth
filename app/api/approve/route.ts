@@ -41,16 +41,14 @@ export async function POST(req: NextRequest) {
       setHealthStatus(collectorId, "drift");
       return NextResponse.json({
         ok: true,
-        message: "Demo reject: proposed fix discarded. Try a sharper prompt.",
+        message: "Proposed fix rejected.",
       });
     }
-    // On approve, simulate a recovered run.
     recordRun(config.id, config.source, /* rows */ 44);
     setHealthStatus(collectorId, "healthy");
     return NextResponse.json({
       ok: true,
-      message:
-        "Demo approve: same Collector ID, extraction restored, next run returned healthy row count.",
+      message: "Approved; simulated next run returned healthy row count.",
     });
   }
 

@@ -67,7 +67,7 @@ export function nearestLocality(lat: number, lng: number, maxKm = 5): string | n
   return best.id;
 }
 
-/** Also try to match by textual name if lat/lng are missing. */
+/** Falls back to textual matching against locality name/aliases when lat/lng are missing. */
 export function localityByName(monitorName: string): string | null {
   const lower = monitorName.toLowerCase();
   for (const loc of LOCALITIES) {
@@ -213,10 +213,7 @@ export type LatestAqiForLocality = {
   pm25: number | null;
 };
 
-/**
- * Latest reading per locality. If a locality has multiple monitors, we take
- * the most recent one (users care about "current AQI here", not aggregates).
- */
+/** Returns the most recent reading for each locality that has one. */
 export function getLatestAqiByLocality(): Map<string, LatestAqiForLocality> {
   const db = getDb();
   const rows = db

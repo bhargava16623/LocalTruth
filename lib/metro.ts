@@ -70,10 +70,7 @@ export function nearestMetroTo(lat: number, lng: number): NearestMetro | null {
   };
 }
 
-/**
- * Same locality centroids we use in aqi.ts — kept in sync there.
- * Duplicated locally so metro.ts stays independent of the AQI module.
- */
+/** Kept in sync with `lib/scraping/aqi.ts` and `lib/amenities.ts`. */
 const LOCALITY_CENTROIDS: Record<string, { lat: number; lng: number }> = {
   bellandur: { lat: 12.9296, lng: 77.6779 },
   "silk-board": { lat: 12.9174, lng: 77.6229 },

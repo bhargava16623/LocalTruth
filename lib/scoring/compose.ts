@@ -22,13 +22,13 @@ export type Citation = {
 export type PillarScore = {
   category: PillarCategory;
   score: number | null;
-  /** Raw share of city mentions (weighted). Density signal — can be noisy at low N. */
+  /** Weighted share of city mentions, unshrunk. */
   raw_rate: number;
-  /** Bayesian-shrunk share of city mentions used to actually compute the score. */
+  /** Bayesian-shrunk share of city mentions; feeds the score. */
   shrunk_rate: number;
   mention_count: number;
   weighted_mentions: number;
-  /** How many distinct news sources contributed weighted mentions. Higher = more corroborated. */
+  /** Count of distinct news sources contributing weighted mentions. */
   source_diversity: number;
   citations: Citation[];
   insufficient_data: boolean;
@@ -151,9 +151,6 @@ export function computeLocalityScore(localityId: string): LocalityScore | null {
       .sort((a, b) => b.weight - a.weight)
       .slice(0, 5);
 
-    // Bayesian-shrunk share is what actually feeds the score (fixes the
-    // sparse-corpus-exaggerates problem). Raw share is retained for
-    // transparency on the detail page.
     const shrunkRate = computeRate(weighted, cityWeighted);
     const rawRate = computeRawRate(weighted, cityWeighted);
     const sourceDiversity = new Set(
@@ -180,7 +177,6 @@ export function computeLocalityScore(localityId: string): LocalityScore | null {
     water: pillar("water"),
   };
 
-  // Weighted average across pillars with sufficient data.
   const weights: Record<PillarCategory, number> = {
     flood: 1.0,
     safety: 1.2,

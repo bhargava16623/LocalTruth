@@ -801,7 +801,7 @@ function seed() {
   const collectors = getCollectors();
   const db = getDb();
 
-  console.log("Migrating mentions table to support 'air' categoryâ€¦");
+  console.log("Migrating mentions table to support 'air' category...");
   db.exec(`
     DROP TABLE IF EXISTS mentions;
     CREATE TABLE mentions (
@@ -817,7 +817,7 @@ function seed() {
     CREATE INDEX IF NOT EXISTS idx_mentions_article ON mentions(article_id);
   `);
 
-  console.log("Clearing existing dataâ€¦");
+  console.log("Clearing existing data...");
   db.exec(`DELETE FROM articles; DELETE FROM heal_events; DELETE FROM aqi_readings;`);
 
   const toi = collectors[0];
@@ -836,16 +836,16 @@ function seed() {
   ];
 
   for (const { c, rows } of runs) {
-    console.log(`Seeding ${c.source} (${c.id}) with ${rows.length} rowsâ€¦`);
+    console.log(`Seeding ${c.source} (${c.id}) with ${rows.length} rows...`);
     const summary = ingestRows(c.id, c.source, rows);
-    console.log("  â†’", summary);
+    console.log("  ->", summary);
     recordRun(c.id, c.source, rows.length);
   }
 
   if (oaq) {
-    console.log(`Seeding ${oaq.source} (${oaq.id}) with ${OAQ_ROWS.length} monitorsâ€¦`);
+    console.log(`Seeding ${oaq.source} (${oaq.id}) with ${OAQ_ROWS.length} monitors...`);
     const summary = ingestAqiRows(oaq.id, oaq.source, OAQ_ROWS);
-    console.log("  â†’", summary);
+    console.log("  ->", summary);
     recordRun(oaq.id, oaq.source, OAQ_ROWS.length);
   }
 
