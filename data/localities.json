@@ -1,0 +1,113 @@
+{
+  "city": "Bangalore",
+  "localities": [
+    {
+      "id": "bellandur",
+      "canonical": "Bellandur",
+      "aliases": ["Bellandur Lake", "Bellandur Junction", "Bellanduru"]
+    },
+    {
+      "id": "silk-board",
+      "canonical": "Silk Board",
+      "aliases": ["Central Silk Board", "Silk Board Junction", "BTM Silk Board"]
+    },
+    {
+      "id": "koramangala",
+      "canonical": "Koramangala",
+      "aliases": [
+        "Koramangala 1st Block",
+        "Koramangala 4th Block",
+        "Koramangala 5th Block",
+        "Koramangala 6th Block",
+        "Koramangala 7th Block",
+        "Koramangala 8th Block",
+        "Kora"
+      ]
+    },
+    {
+      "id": "hsr-layout",
+      "canonical": "HSR Layout",
+      "aliases": ["HSR", "Hosur Sarjapur Road Layout", "HSR Sector 1", "HSR Sector 2", "HSR Sector 7"]
+    },
+    {
+      "id": "whitefield",
+      "canonical": "Whitefield",
+      "aliases": ["Whitefield ITPL", "White Field", "Whitefield Main Road"]
+    },
+    {
+      "id": "marathahalli",
+      "canonical": "Marathahalli",
+      "aliases": ["Marathhalli", "Marathalli", "Marathahalli Bridge"]
+    },
+    {
+      "id": "indiranagar",
+      "canonical": "Indiranagar",
+      "aliases": ["Indira Nagar", "Indiranagar 100 Feet Road"]
+    },
+    {
+      "id": "sarjapur",
+      "canonical": "Sarjapur",
+      "aliases": ["Sarjapur Road", "Sarjapura", "Sarjapur Main Road"]
+    },
+    {
+      "id": "electronic-city",
+      "canonical": "Electronic City",
+      "aliases": ["E-City", "Electronics City", "Electronic City Phase 1", "Electronic City Phase 2"]
+    },
+    {
+      "id": "hebbal",
+      "canonical": "Hebbal",
+      "aliases": ["Hebbal Flyover", "Hebbal Lake", "Hebbala"]
+    },
+    {
+      "id": "yelahanka",
+      "canonical": "Yelahanka",
+      "aliases": ["Yelahanka New Town", "Yelahanka Old Town"]
+    },
+    {
+      "id": "btm-layout",
+      "canonical": "BTM Layout",
+      "aliases": ["BTM", "Byrasandra Tavarekere Madiwala", "BTM 1st Stage", "BTM 2nd Stage"]
+    },
+    {
+      "id": "jayanagar",
+      "canonical": "Jayanagar",
+      "aliases": ["Jaya Nagar", "Jayanagar 4th Block", "Jayanagar 9th Block"]
+    },
+    {
+      "id": "jp-nagar",
+      "canonical": "JP Nagar",
+      "aliases": ["Jayaprakash Nagar", "J.P. Nagar", "JP Nagar Phase 1", "JP Nagar Phase 7"]
+    },
+    {
+      "id": "malleshwaram",
+      "canonical": "Malleshwaram",
+      "aliases": ["Malleswaram", "Malleshwara"]
+    },
+    {
+      "id": "rajajinagar",
+      "canonical": "Rajajinagar",
+      "aliases": ["Rajaji Nagar", "Rajajinagar 1st Block"]
+    },
+    {
+      "id": "basavanagudi",
+      "canonical": "Basavanagudi",
+      "aliases": ["Basavangudi", "Basava Nagudi"]
+    },
+    {
+      "id": "yeshwanthpur",
+      "canonical": "Yeshwanthpur",
+      "aliases": ["Yeswanthpur", "Yeshwantpur"]
+    },
+    {
+      "id": "kr-puram",
+      "canonical": "KR Puram",
+      "aliases": ["K.R. Puram", "Krishnarajapuram", "Krishnaraja Puram"]
+    },
+    {
+      "id": "banashankari",
+      "canonical": "Banashankari",
+      "aliases": ["BSK", "Banashankari 2nd Stage", "Banashankari 3rd Stage"]
+    }
+  ]
+}

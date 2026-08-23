@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    background: #0b0f16;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/5 bg-ink-soft p-6 shadow-lg shadow-black/40;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-ink-muted px-2.5 py-1 text-xs text-slate-300;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-lg border border-white/10 bg-ink-muted px-3 py-1.5 text-sm text-slate-200 hover:bg-white/5 hover:border-white/20 transition disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-accent/10 border-accent/30 text-accent hover:bg-accent/20;
+  }
+  .btn-warn {
+    @apply btn bg-accent-warn/10 border-accent-warn/30 text-accent-warn hover:bg-accent-warn/20;
+  }
+  .btn-bad {
+    @apply btn bg-accent-bad/10 border-accent-bad/30 text-accent-bad hover:bg-accent-bad/20;
+  }
+  .btn-good {
+    @apply btn bg-accent-good/10 border-accent-good/30 text-accent-good hover:bg-accent-good/20;
+  }
+}
+
+.ring-glow {
+  box-shadow: 0 0 0 1px rgba(125, 211, 252, 0.15),
+    0 8px 40px -8px rgba(125, 211, 252, 0.35);
+}
